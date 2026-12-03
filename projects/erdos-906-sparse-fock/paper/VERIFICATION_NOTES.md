@@ -71,18 +71,18 @@ multiplicity is named origin_multiplicity.
 
 ## Proof dependencies and audit boundary
 
-The main chain is
-```math
-\text{support arithmetic}\longrightarrow
-\text{discrete curvature}\longrightarrow
-\text{crossing radii}\longrightarrow
-\text{tail domination}\longrightarrow
-\text{local zeros}\longrightarrow
-\text{annular exclusion}\longrightarrow
-\text{disjointness and counting}\longrightarrow
-\text{covering}\longrightarrow
-\text{cofinite zero hitting}.
-```
+The proof proceeds in this order:
+
+1. Support arithmetic
+2. Discrete curvature
+3. Crossing radii
+4. Tail domination
+5. Local zeros
+6. Annular exclusion
+7. Disjointness and counting
+8. Covering
+9. Cofinite zero hitting
+
 The statement-to-declaration crosswalk is in the adjacent
 formalization/formalization_map.md file. The Lean sources must be
 compiled against the pinned Lean and Mathlib revisions; the absence
