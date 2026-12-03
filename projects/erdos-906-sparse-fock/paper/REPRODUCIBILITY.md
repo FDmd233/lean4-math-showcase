@@ -8,7 +8,7 @@ The manuscript source is `paper_en.tex`, and the compiled version is `paper_en.p
 
 The proof uses:
 
-- the explicit sparse series (F(z)=sum z^{lfloor j^{3/2}floor}/sqrt{lfloor j^{3/2}floor!});
+- the explicit sparse series $F(z)=\sum_{j\ge1} z^{\lfloor j^{3/2}\rfloor}/\sqrt{\lfloor j^{3/2}\rfloor!}$;
 - the exact tail estimate with its polynomial left-tail factor;
 - compatible constants in the local existence and uniqueness arguments;
 - the left-transition/right-transition/one-term-dominance annular trichotomy;
@@ -28,8 +28,8 @@ The project is pinned by its `lean-toolchain` and Lake manifest. `RequestProject
 
 ## Cross-reference files
 
-- `formalization/formalization_map.md` gives the paper-to-Lean declaration map.
-- `formalization/FORMALIZATION_STATUS.md` states the machine-verification boundary.
-- `paper/PRIORITY_AND_SCOPE.md` records the historical and priority scope.
+- [`formalization_map.md`](../formalization/formalization_map.md) gives the paper-to-Lean declaration map.
+- [`FORMALIZATION_STATUS.md`](../formalization/FORMALIZATION_STATUS.md) states the machine-verification boundary.
+- [`PRIORITY_AND_SCOPE.md`](PRIORITY_AND_SCOPE.md) records the historical and priority scope.
 
 Research material in `research/` is separate from the fixed theorem package.

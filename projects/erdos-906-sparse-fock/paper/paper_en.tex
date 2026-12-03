@@ -146,7 +146,14 @@ Writing $m=k-n$ gives
  =\log\!\left(1+\frac1{m+1}\right)
  -\frac12\log\!\left(1+\frac1{n+m+1}\right)>0.
 \end{equation}
-Thus $\Phi_{n,r}$ is strictly discretely concave.  Uniformly for $m=O(\sqrt n)$, the drop in \eqref{eq:curvature} is comparable to $n^{-1/2}$.
+The second logarithm is at most the first. Using
+$x/(1+x)\le\log(1+x)\le x$ for $x\ge0$, we obtain
+\[
+ \frac{1}{4(m+1)}
+ \le d_{n,r}(k)-d_{n,r}(k+1)
+ \le \frac{1}{m+1}.
+\]
+Thus $\Phi_{n,r}$ is strictly discretely concave.
 
 The crossing radius has the exact representation
 \begin{equation}\label{eq:rhoexact}
@@ -161,7 +168,7 @@ In the saddle range $m_j=O(\sqrt n)$, \eqref{eq:rhosqueeze} and \eqref{eq:qscale
 \begin{equation}\label{eq:rhoapprox}
  \rho_j=\frac{m_j}{\sqrt n}+O(n^{-1/6}).
 \end{equation}
-On every fixed compact annulus, consecutive relevant crossing radii satisfy
+If $\rho_j$ lies in a fixed compact subinterval of $(0,\infty)$, the lower bound in \eqref{eq:rhosqueeze} first gives $m_j=O(\sqrt n)$. Then \eqref{eq:rhoapprox} gives $m_j\asymp\sqrt n$. In this annular saddle range, the drop in \eqref{eq:curvature} is therefore comparable to $n^{-1/2}$. On every fixed compact annulus, consecutive relevant crossing radii satisfy
 \begin{equation}\label{eq:rhospace}
  c_{a,b}n^{-1/6}\le \rho_{j+1}-\rho_j\le C_{a,b}n^{-1/6}
 \end{equation}
@@ -221,7 +228,7 @@ so $G'(t)\ne0$.  The zero from \eqref{eq:existdist} lies in this uniqueness disk
 
 \section{Exhaustion, disjointness, and covering}\label{sec:global}
 
-Fix $r$ in a compact annulus.  Because the crossing radii are strictly increasing, for all large $n$ there is a crossing index $j$ with
+Let $j_0$ be the first active index. Both $m_{j_0}$ and $q_{j_0}$ are $O(n^{1/3})$, so the upper bound in \eqref{eq:rhosqueeze} gives $\rho_{j_0}=O(n^{-1/6})$. For fixed $n$, the lower bound in \eqref{eq:rhosqueeze} gives $\rho_j\to\infty$ as $j\to\infty$. The strict increase of the crossing radii now gives, for every radius $r$ in a fixed compact annulus and all sufficiently large $n$, a unique active index $j$ with
 \begin{equation}\label{eq:bracket}
  \rho_j\le r<\rho_{j+1}.
 \end{equation}
@@ -257,7 +264,7 @@ Choose the nearest model angle on $|z|=\rho_j$.  Its angular displacement from $
 Now let $U\subset\C$ be nonempty and open.  Choose a nonzero $w\in U$ and a closed disk $\overline D(w,\delta)\subset U$ with $\delta<|w|/2$.  This disk is contained in a fixed annulus away from the origin.  For all sufficiently large $n$, the covering radius in Theorem~\ref{thm:covering} is smaller than $\delta$, so $F^{(n)}$ has a zero in $U$.  This proves Theorem~\ref{thm:cofinite}.
 
 \begin{remark}[The origin]\label{rem:origin}
-Let $j_0=\min\{j:\nu_j\ge n\}$.  The multiplicity of the zero of $F^{(n)}$ at the origin is exactly $\nu_{j_0}-n$.  This can be large, so the simplicity statement is necessarily restricted to annuli bounded away from the origin.
+Let $j_0=\min\{j:\nu_j\ge n\}$.  The order of vanishing of $F^{(n)}$ at the origin is $\nu_{j_0}-n$; order zero means that $F^{(n)}(0)\ne 0$.  This can be large, so the simplicity statement is necessarily restricted to annuli bounded away from the origin.
 \end{remark}
 
 \section{Formal verification and source}\label{sec:formal}

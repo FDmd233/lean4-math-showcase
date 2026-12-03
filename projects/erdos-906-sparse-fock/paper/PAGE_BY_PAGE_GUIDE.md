@@ -1,10 +1,10 @@
-# Proof guide for the six-page sparse Fock manuscript
+# Proof guide for the sparse Fock manuscript
 
 This guide summarizes the mathematical structure of paper_en.pdf.
 The paper itself is the authoritative source for hypotheses, constants,
 quantifiers, and the exact scope of formal verification.
 
-## Page 1 — the function and the problem
+## The function and the problem (Section 1)
 
 The function under consideration is
 \[
@@ -18,7 +18,7 @@ of \(F\). It explains the relationship to the increasing-sequence
 formulation of Erdős Problem 906 and distinguishes earlier related
 results without making an unsupported priority claim.
 
-## Page 2 — theorem package and support scales
+## Theorem package (Section 1)
 
 The main results establish cofinite zero hitting, an annular
 \(O(n^{-1/6})\) covering estimate, one simple zero in every admissible
@@ -26,14 +26,16 @@ model disk, exclusion of other zeros in a fixed annulus, eventual
 annular simplicity, separation of model disks, and exact finite-union
 distinct-zero counts.
 
+## Curvature and crossings (Section 2)
+
 The support gaps satisfy \(q_j\asymp j^{1/2}\). In the relevant
 differentiated saddle range, \(q_j\asymp n^{1/3}\).
-
-## Page 3 — curvature and tail domination
 
 Discrete concavity of the logarithmic weights controls consecutive
 crossing radii. The radial spacing is of order \(n^{-1/6}\), while
 the angular spacing is of order \(n^{-1/3}\).
+
+## Tail domination and local zeros (Section 3)
 
 The estimate used for the nonprincipal terms is
 \[
@@ -44,18 +46,17 @@ The estimate used for the nonprincipal terms is
 The factor \(m+1\) is essential to the stated estimate. It remains
 controlled by the exponential decay in the \(p=3/2\) saddle range.
 
-## Page 4 — local zeros and annular exclusion
-
 Near a model centre, set \(z=z_0e^w\) and normalize the derivative:
 \[
 \Psi(w)=1-e^{qw}+E(w).
 \]
 A minimum-modulus argument proves zero existence; Cauchy estimates
 for the error derivative imply local uniqueness and simplicity.
+
+## Global annular geometry (Section 4)
+
 Annular exclusion treats proximity to either crossing radius and
 the intervening one-term-dominance region.
-
-## Page 5 — global annular geometry
 
 Exclusion captures all annular zeros inside admissible model disks.
 Crossing radii are separated on the scale \(n^{-1/6}\), while angular
@@ -66,11 +67,11 @@ cofinite zero-hitting conclusion.
 
 The multiplicity of a possible zero at the origin is handled separately.
 
-## Page 6 — formalization and references
+## Formalization and references (Section 5)
 
-The final page states the paper-to-Lean correspondence and identifies
+The last section states the paper-to-Lean correspondence and identifies
 the pinned Lean and Mathlib environment. Consult
-formalization/formalization_map.md and
-formalization/FORMALIZATION_STATUS.md for the exact declarations and
+[`formalization_map.md`](../formalization/formalization_map.md) and
+[`FORMALIZATION_STATUS.md`](../formalization/FORMALIZATION_STATUS.md) for the exact declarations and
 verification boundary. The disclosed AI assistance is separate from
 the mathematical proof.
