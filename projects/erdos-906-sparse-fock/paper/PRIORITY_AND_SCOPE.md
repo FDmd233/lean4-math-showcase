@@ -8,9 +8,9 @@ This note concerns the fixed `p = 3/2` paper. Research material in `../research/
 
 The paper does not claim first-solution priority for Erdős Problem 906. It proves that the explicit deterministic sparse series
 
-\[
+```math
 F(z)=\sum_{j\ge1}\frac{z^{\lfloor j^{3/2}\rfloor}}{\sqrt{\lfloor j^{3/2}\rfloor!}}
-\]
+```
 
 has the cofinite high-derivative zero-hitting property and the quantitative annular zero geometry stated in the manuscript. The theorem-level statements in the paper have corresponding declarations in the accompanying Lean development.
 

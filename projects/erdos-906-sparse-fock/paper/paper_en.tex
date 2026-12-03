@@ -43,7 +43,9 @@ The literal formulation of Erd\H{o}s Problem~906 allows a polynomial, since all 
 \end{equation}
 This has the same quantifier content as the usual formulation using every strictly increasing sequence of derivative orders.  If \eqref{eq:cofinite} fails for some $U$, the infinitely many exceptional orders contain a strictly increasing sequence all of whose selected derivatives miss $U$.  Conversely, if \eqref{eq:cofinite} holds, then every strictly increasing sequence $n_k$ eventually satisfies $n_k\ge N(U)$, so all sufficiently late selected derivatives have a zero in $U$.
 
-The label ``Erd\H{o}s Problem~906'' follows the numbering of the contemporary Erd\H{o}s Problems database; it is not a numbering from Erd\H{o}s's original papers.  That database traces the problem to a 1956 Hungarian source and to Erd\H{o}s's 1982 survey \cite{Bloom906}.  In the 1982 survey, Erd\H{o}s states that the two existence questions discussed there had been proved more than ten years earlier \cite[p.~72]{Erdos82}.  The survey passage does not identify a specific theorem establishing item~(i), the cofinite statement used here.  The Erd\H{o}s Problems database notes that the surrounding context suggests work of Barth and Schneider, but the directly checked 1972 Barth--Schneider theorem \cite{BS72} is a related interpolation result: for prescribed discrete sets $S_k$, one may choose derivative orders $n_k$ and a transcendental entire function whose $n_k$-th derivative vanishes on $S_k$.  It does not contain the cofinite quantifier in \eqref{eq:cofinite}.  Gethner's final-set theory likewise concerns points approached by zeros of infinitely many derivatives, again a weaker quantifier than \eqref{eq:cofinite} \cite{Gethner85}.  Hou gave a probabilistic bounded-coefficient Fock-series construction satisfying \eqref{eq:cofinite}, together with a Lean formalization of the main theorem and growth estimate \cite{Hou26}.  The present construction is explicit and sparse, and its derivative zeros admit a quantitative localization theory.  I make no historical-priority claim beyond these stated features.
+The label ``Erd\H{o}s Problem~906'' follows the numbering of the contemporary Erd\H{o}s Problems database; it is not a numbering from Erd\H{o}s's original papers.  That database traces the problem to a 1956 Hungarian source and to Erd\H{o}s's 1982 survey \cite{Bloom906}.  In the 1982 survey, Erd\H{o}s states that the two existence questions discussed there had been proved more than ten years earlier \cite[p.~72]{Erdos82}.  The survey does not identify a specific theorem establishing item~(i), the cofinite statement used here.
+
+The Erd\H{o}s Problems database notes that the surrounding context suggests work of Barth and Schneider, but the directly checked 1972 Barth--Schneider theorem \cite{BS72} is a related interpolation result: for prescribed discrete sets $S_k$, one may choose derivative orders $n_k$ and a transcendental entire function whose $n_k$-th derivative vanishes on $S_k$.  It does not contain the cofinite quantifier in \eqref{eq:cofinite}.  Gethner's final-set theory likewise concerns points approached by zeros of infinitely many derivatives, again a weaker quantifier than \eqref{eq:cofinite} \cite{Gethner85}.  Hou gave a probabilistic bounded-coefficient Fock-series construction satisfying \eqref{eq:cofinite}, together with a Lean formalization of the main theorem and growth estimate \cite{Hou26}.  The present construction is explicit and sparse, and its derivative zeros admit a quantitative localization theory.  I make no historical-priority claim beyond these stated features.
 
 Put
 \begin{equation}\label{eq:series}
@@ -107,7 +109,7 @@ Let $0<a\le b$ and $0<c\le1$.  For all sufficiently large $n$, the disks $\mathc
 Let $0<a\le b$.  There exist $c\in(0,1]$ and $N$ such that, for every $n\ge N$ and every finite set $I$ of pairs $(j,\ell)$ with active $j$, $a\le\rho_j\le b$, and $0\le\ell<q_j$, the union of the disks indexed by $I$ contains exactly $|I|$ distinct zeros of $F^{(n)}$, all simple.
 \end{proposition}
 
-The rest of the paper proves these statements in the same structural order as the formal development.  Results for other support exponents, the endpoint $p=4/3$, sectorial asymptotics, limiting zero measures, and exact order and type are not part of this submission.
+The proofs below follow the same order as the Lean development.  Results for other support exponents, the endpoint $p=4/3$, sectorial asymptotics, limiting zero measures, and exact order and type are not part of this submission.
 
 \section{Support, derivative weights, and crossing radii}\label{sec:weights}
 
@@ -269,11 +271,7 @@ Let $j_0=\min\{j:\nu_j\ge n\}$.  The order of vanishing of $F^{(n)}$ at the orig
 
 \section{Formal verification and source}\label{sec:formal}
 
-The Lean development uses Lean~4.28.0 and the Mathlib revision pinned by the project manifest.  It is available with the paper at
-\begin{center}
-\url{https://github.com/FDmd233/lean4-math-showcase/tree/main/projects/erdos-906-sparse-fock}.
-\end{center}
-The canonical entry point is \texttt{formalization/lean/RequestProject/Main.lean}.  It imports the complete proof chain and prints the axiom dependencies of every declaration in the paper-to-Lean crosswalk.  The main correspondences are:
+The \href{https://github.com/FDmd233/lean4-math-showcase/tree/main/projects/erdos-906-sparse-fock}{project repository} contains the Lean development and this paper. The project manifest pins the Mathlib revision, and the development uses Lean~4.28.0. The entry point, \texttt{formalization/lean/RequestProject/Main.lean}, imports the complete proof chain and prints the axiom dependencies of every declaration in the paper-to-Lean crosswalk:
 
 \begin{center}
 \renewcommand{\arraystretch}{1.08}
@@ -284,8 +282,8 @@ Printed statement & Lean declaration \\
 Entire function and derivative formula & \texttt{F\_differentiable}, \texttt{iteratedDeriv\_F} \\
 Transcendence & \texttt{F\_not\_polynomial} \\
 Upper growth bound \eqref{eq:growthupper} & \texttt{F\_norm\_le} \\
-Theorem~\ref{thm:covering} & \texttt{annular\_covering\_rate\_p32} \\
 Theorem~\ref{thm:cofinite} & \texttt{erdos906\_sparse\_fock\_p32} \\
+Theorem~\ref{thm:covering} & \texttt{annular\_covering\_rate\_p32} \\
 Proposition~\ref{prop:modeldisk} & \texttt{model\_disk\_zero\_count\_one\_p32} \\
 Proposition~\ref{prop:exclusion} & \texttt{annular\_zero\_exclusion\_p32} \\
 Corollary~\ref{cor:simplicity} & \texttt{annular\_zeros\_simple\_deriv\_p32} \\
@@ -309,7 +307,7 @@ OpenAI GPT-6 Astra and GPT-5.6 Sol, together with Codex and Aristotle, were used
 T.~F. Bloom,
 \emph{Erd\H{o}s Problem \#906},
 Erd\H{o}s Problems, accessed September 23, 2026.
-\href{https://www.erdosproblems.com/906}{https://www.erdosproblems.com/906}.
+\href{https://www.erdosproblems.com/906}{\nolinkurl{erdosproblems.com/906}}.
 
 \bibitem{BS72}
 K.~F. Barth and W.~J. Schneider,

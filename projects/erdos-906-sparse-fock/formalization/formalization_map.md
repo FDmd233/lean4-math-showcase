@@ -1,4 +1,4 @@
-# Formalization map for the \(p=3/2\) paper
+# Formalization map for the $p=3/2$ paper
 
 The paper source is `../paper/paper_en.tex`. Each theorem-level statement below points to the Lean declaration that verifies it. Material in `../research/` is outside this map.
 
@@ -47,7 +47,7 @@ The paper also uses displayed intermediate estimates whose formal counterparts l
 - uniqueness and simplicity from Cauchy control of the normalized error: `unique_zero_of_two_term` and `unique_zero_near_model` in `ZeroCount.lean` / `ZeroCount32.lean`;
 - transition capture and one-term exclusion: `transition_zero_p32`, `no_zero_dominant_p32`, and `annular_zero_exclusion_p32` in `Exclusion.lean` / `Annulus.lean`.
 
-The tail estimate includes the polynomial left-tail factor. In the \(p=3/2\) range, the formal numerical lemmas absorb that factor using the exponential `exp(-c n^(1/6))` decay.
+The tail estimate includes the polynomial left-tail factor. In the $p=3/2$ range, the formal numerical lemmas absorb that factor using the exponential `exp(-c n^(1/6))` decay.
 
 ## Proof dependency map
 

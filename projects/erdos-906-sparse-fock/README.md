@@ -15,9 +15,9 @@ Main files:
 
 The function studied in the formalized paper is
 
-\[
+```math
 F(z)=\sum_{j\ge1}\frac{z^{\lfloor j^{3/2}\rfloor}}{\sqrt{\lfloor j^{3/2}\rfloor!}}.
-\]
+```
 
 The paper and Lean development establish:
 

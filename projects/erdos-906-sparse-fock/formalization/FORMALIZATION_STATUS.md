@@ -4,7 +4,7 @@ Synchronized paper/formalization snapshot: September 17, 2026.
 
 ## Paper scope
 
-The paper `../paper/paper_en.tex` fixes the explicit parameter value \(p=3/2\).
+The paper `../paper/paper_en.tex` fixes the explicit parameter value $p=3/2$.
 
 Every theorem, proposition, corollary, and the origin-multiplicity remark in the paper has a corresponding Lean declaration in `lean/RequestProject/`. Broader results are kept in `../research/` and are outside the formalized paper.
 
