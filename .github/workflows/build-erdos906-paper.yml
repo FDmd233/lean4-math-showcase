@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -27,12 +27,13 @@ jobs:
           (cd projects/erdos-906-sparse-fock/paper && sha256sum --strict -c SHA256SUMS)
           mkdir -p .build-erdos906
           cp projects/erdos-906-sparse-fock/paper/paper_en.tex .build-erdos906/
+      - name: Install TeX Live and Poppler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
       - name: Compile paper
-        uses: xu-cheng/latex-action@v4
-        with:
-          root_file: paper_en.tex
-          working_directory: .build-erdos906
-          texlive_version: 2026
+        working-directory: .build-erdos906
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error paper_en.tex
 
       - name: Audit LaTeX log
         shell: bash
@@ -48,7 +49,26 @@ jobs:
           fi
 
           git diff --exit-code -- projects/erdos-906-sparse-fock/paper
+      - name: Compare the committed PDF with the rebuild
+        shell: bash
+        run: |
+          set -euo pipefail
+          comparison=$(mktemp -d)
+          trap 'rm -rf "$comparison"' EXIT
+          compare_pdf() {
+            pdftotext -layout "$1" "$comparison/tracked.txt"
+            pdftotext -layout "$2" "$comparison/rebuilt.txt"
+            diff -u "$comparison/tracked.txt" "$comparison/rebuilt.txt"
+            mkdir -p "$comparison/tracked" "$comparison/rebuilt"
+            pdftoppm -r 96 -gray -aa no -aaVector no "$1" "$comparison/tracked/page"
+            pdftoppm -r 96 -gray -aa no -aaVector no "$2" "$comparison/rebuilt/page"
+            diff -qr "$comparison/tracked" "$comparison/rebuilt"
+            rm -r "$comparison/tracked" "$comparison/rebuilt"
+            printf 'Tracked and rebuilt PDF match: %s\n' "$1"
+          }
+          compare_pdf 'projects/erdos-906-sparse-fock/paper/paper_en.pdf' '.build-erdos906/paper_en.pdf'
       - name: Retain independent rebuild
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: erdos906-rebuilt-paper
