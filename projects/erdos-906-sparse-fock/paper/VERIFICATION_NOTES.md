@@ -12,7 +12,7 @@ The cofinite zero-hitting theorem states
 ```math
 \forall U\subseteq\mathbb C\;
 \bigl(U\text{ nonempty and open}\bigr)
-\ \Longrightarrow\
+\quad\Longrightarrow\quad
 \exists N\in\mathbb N\;\forall n\ge N,\quad
 Z\bigl(F^{(n)}\bigr)\cap U\ne\varnothing.
 ```
