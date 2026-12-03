@@ -48,6 +48,26 @@ jobs:
           fi
 
           git diff --exit-code -- projects/erdos-906-sparse-fock/paper
+      - name: Install Poppler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Compare the committed PDF with the rebuild
+        shell: bash
+        run: |
+          set -euo pipefail
+          comparison=$(mktemp -d)
+          trap 'rm -rf "$comparison"' EXIT
+          compare_pdf() {
+            pdftotext -layout "$1" "$comparison/tracked.txt"
+            pdftotext -layout "$2" "$comparison/rebuilt.txt"
+            diff -u "$comparison/tracked.txt" "$comparison/rebuilt.txt"
+            mkdir -p "$comparison/tracked" "$comparison/rebuilt"
+            pdftoppm -r 96 -gray -aa no -aaVector no "$1" "$comparison/tracked/page"
+            pdftoppm -r 96 -gray -aa no -aaVector no "$2" "$comparison/rebuilt/page"
+            diff -qr "$comparison/tracked" "$comparison/rebuilt"
+            rm -r "$comparison/tracked" "$comparison/rebuilt"
+            printf 'Tracked and rebuilt PDF match: %s\n' "$1"
+          }
+          compare_pdf 'projects/erdos-906-sparse-fock/paper/paper_en.pdf' '.build-erdos906/paper_en.pdf'
       - name: Retain independent rebuild
         uses: actions/upload-artifact@v4
         with:
