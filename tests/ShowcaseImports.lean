@@ -1,0 +1,11 @@
+import Lean4MathShowcase
+
+#check Lean4MathShowcase.TrigonometricExtrema.problem1_max
+#check Lean4MathShowcase.TrigonometricExtrema.problem2
+#check Lean4MathShowcase.TrigonometricExtrema.problem3_min
+#check Lean4MathShowcase.LogExtrema.part1_tangent_line
+#check Lean4MathShowcase.LogExtrema.part2_extreme_point_sum
+#check Lean4MathShowcase.RootFunctionBounds.f8_strictMonoOn
+#check Lean4MathShowcase.RootFunctionBounds.f8_strictAntiOn
+#check Lean4MathShowcase.RootFunctionBounds.f_gt_one
+#check Lean4MathShowcase.RootFunctionBounds.f_lt_two

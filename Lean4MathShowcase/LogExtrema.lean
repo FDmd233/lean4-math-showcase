@@ -2,6 +2,8 @@ import Mathlib
 
 open Real
 
+namespace Lean4MathShowcase.LogExtrema
+
 /-
   f(x) = (a+1)x - (x+1) ln x   for x > 0
 
@@ -205,3 +207,5 @@ theorem part2_extreme_point_sum (a x₁ x₂ : ℝ)
     2 < x₁ + x₂ ∧ x₁ + x₂ < 3 * Real.exp (a - 1) - 1 :=
   ⟨part2_lower_bound a x₁ x₂ hx₁_pos hx₂_pos hlt h₁ h₂,
    part2_upper_bound a x₁ x₂ hx₁_pos hx₂_pos hlt h₁ h₂⟩
+
+end Lean4MathShowcase.LogExtrema

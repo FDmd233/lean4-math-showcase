@@ -14,9 +14,9 @@ This repository collects several Lean 4 / mathlib formalization projects. Each p
 
 | File | Content | Representative theorem |
 | --- | --- | --- |
-| `Lean4MathShowcase/TrigonometricExtrema.lean` | Extremal estimates for $5\cos x-\cos(5x)$ | `trig_maximum_on_Icc`, `cosine_interval_witness`, `least_phase_shift_upper_bound` |
-| `Lean4MathShowcase/LogExtrema.lean` | Critical points and tangent-line calculations for logarithmic functions | `part1`, `two_extrema_sum_bounds` |
-| `Lean4MathShowcase/RootFunctionBounds.lean` | Monotonicity and two-sided bounds for a root function | `a8_increasing_on_Ioc`, `a8_decreasing_on_Ici`, `root_function_gt_one`, `root_function_lt_two` |
+| `Lean4MathShowcase/TrigonometricExtrema.lean` | Extremal estimates for $5\cos x-\cos(5x)$ | `problem1_max`, `problem2`, `problem3_min` |
+| `Lean4MathShowcase/LogExtrema.lean` | Critical points and tangent-line calculations for logarithmic functions | `part1_tangent_line`, `part2_extreme_point_sum` |
+| `Lean4MathShowcase/RootFunctionBounds.lean` | Monotonicity and two-sided bounds for a root function | `f8_strictMonoOn`, `f8_strictAntiOn`, `f_gt_one`, `f_lt_two` |
 
 The top-level project is imported by
 
@@ -51,6 +51,7 @@ lake build RequestProject.Main
 ~~~bash
 lake update
 lake build
+lake env lean tests/ShowcaseImports.lean
 ~~~
 
-The exact Lean and mathlib versions are specified by the `lean-toolchain` and Lake configuration files in the relevant project directories.
+The root uses Lean `v4.24.0` and the Mathlib commit pinned in `lakefile.lean`. The two subprojects are built separately with their own `lean-toolchain` and `lake-manifest.json`.

@@ -2,6 +2,8 @@ import Mathlib
 
 open Real Set
 
+namespace Lean4MathShowcase.RootFunctionBounds
+
 noncomputable section
 
 /-- The function f(a, x) = 1/√(1+x) + 1/√(1+a) + √(ax/(ax+8)) -/
@@ -156,3 +158,5 @@ theorem f8_strictAntiOn : StrictAntiOn (f 8) (Ici 1) := by
   have := g_strictAntiOn ( show 1 ≤ x from hx ) ( show 1 ≤ y from hy ) hxy ; aesop;
 
 end
+
+end Lean4MathShowcase.RootFunctionBounds

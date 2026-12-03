@@ -2,6 +2,8 @@ import Mathlib
 
 open Real Set
 
+namespace Lean4MathShowcase.TrigonometricExtrema
+
 noncomputable section
 
 /-!
@@ -179,3 +181,5 @@ theorem problem3_min :
     exact problem3_lower_bound b φ hφ
 
 end
+
+end Lean4MathShowcase.TrigonometricExtrema
